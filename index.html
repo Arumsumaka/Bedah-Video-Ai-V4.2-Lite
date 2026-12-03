@@ -1,20 +1,27 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Video Replication Generator V4.4</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Replication Generator V4.5</title>
+
 <style>
 :root{
---bg:#0b1020;--panel:#121a2d;--line:#293650;
---text:#eef3ff;--muted:#9ba9c3;
---accent:#8b7cff;--teal:#39c6b2;
+--bg:#0b1020;
+--panel:#121a2d;
+--line:#293650;
+--text:#eef3ff;
+--muted:#9ba9c3;
+--accent:#8b7cff;
+--teal:#39c6b2;
 }
 *{box-sizing:border-box}
 body{
-margin:0;background:radial-gradient(circle at 15% 0%,#20264b 0,transparent 34%),var(--bg);
-color:var(--text);font:15px/1.55 system-ui,sans-serif
+margin:0;
+background:radial-gradient(circle at 15% 0%,#20264b 0,transparent 34%),var(--bg);
+color:var(--text);
+font:15px/1.55 system-ui,sans-serif;
 }
 .wrap{max-width:900px;margin:auto;padding:28px 16px 55px}
 .hero{margin-bottom:22px}
@@ -23,39 +30,77 @@ color:var(--text);font:15px/1.55 system-ui,sans-serif
 .hero p,.muted,.hint{color:var(--muted)}
 .card{
 background:linear-gradient(145deg,#162036,#0f1729);
-border:1px solid var(--line);border-radius:17px;
-padding:21px;margin:15px 0;box-shadow:0 14px 35px #0002
+border:1px solid var(--line);
+border-radius:17px;
+padding:21px;
+margin:15px 0;
+box-shadow:0 14px 35px #0002;
 }
 .card h2{font-size:18px;margin:0 0 5px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .full{grid-column:1/-1}
 label{display:block;font-size:13px;color:#c7d2e8;font-weight:700;margin-bottom:7px}
 input,select{
-width:100%;background:#0c1426;border:1px solid #34425f;
-border-radius:10px;color:var(--text);padding:12px;font:inherit;outline:none
+width:100%;
+background:#0c1426;
+border:1px solid #34425f;
+border-radius:10px;
+color:var(--text);
+padding:12px;
+font:inherit;
+outline:none;
 }
 input:focus,select:focus{border-color:var(--accent)}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
 .btn{
-border:0;border-radius:10px;padding:12px 16px;font-weight:800;
-font-size:13px;cursor:pointer;color:white;background:#34415d;
-transition:.2s
+border:0;
+border-radius:10px;
+padding:12px 16px;
+font-weight:800;
+font-size:13px;
+cursor:pointer;
+color:white;
+background:#34415d;
+transition:.2s;
 }
 .btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
 .primary{background:linear-gradient(110deg,#7668ef,#9b73ee)}
 .teal{background:linear-gradient(110deg,#169e93,#28b9a8)}
+.blue{background:linear-gradient(110deg,#2874d9,#4597f2)}
+.purple{background:linear-gradient(110deg,#7668ef,#a16bea)}
 .gold{background:#6d5522;color:#ffe7a5}
 .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
 .status{font-size:12px;color:var(--teal);min-height:18px;margin-top:9px}
 .hint{font-size:12px;margin-top:8px}
 .notice{
-border:1px solid #65552e;background:#2b2618;color:#f5df9d;
-padding:12px 14px;border-radius:11px;font-size:13px;margin-top:13px
+border:1px solid #65552e;
+background:#2b2618;
+color:#f5df9d;
+padding:12px 14px;
+border-radius:11px;
+font-size:13px;
+margin-top:13px;
 }
 .prompt{
-background:#090f1d;border:1px solid #2e3a55;border-radius:11px;
-padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;
-max-height:300px;overflow:auto;color:#d4def2;font:12px/1.6 ui-monospace,monospace
+background:#090f1d;
+border:1px solid #2e3a55;
+border-radius:11px;
+padding:14px;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+max-height:350px;
+overflow:auto;
+color:#d4def2;
+font:12px/1.6 ui-monospace,monospace;
+}
+.mode-info{
+background:#101a30;
+border:1px solid #34425f;
+padding:13px;
+border-radius:11px;
+font-size:12px;
+color:#b9c8e0;
+margin-top:10px;
 }
 .footer{text-align:center;color:#71809b;font-size:12px;margin-top:28px}
 @media(max-width:650px){
@@ -73,18 +118,20 @@ max-height:300px;overflow:auto;color:#d4def2;font:12px/1.6 ui-monospace,monospac
 <header class="hero">
 <div class="eyebrow">REFERENCE DNA ENGINE · CLAUDE PERSONAL MODE</div>
 <h1>Video Replication Generator</h1>
-<p>Hasilkan naskah dan storyboard 3D yang selaras, runtut, dan mudah dibaca berdasarkan DNA video referensi.</p>
+<p>Hasilkan naskah, storyboard, dan prompt video 3D yang selaras berdasarkan DNA video referensi.</p>
 </header>
 
 <section class="card">
 <h2>Pengaturan Video</h2>
-<p class="muted" style="font-size:13px;margin-top:0">Isi parameter utama, lalu tekan Generate.</p>
+<p class="muted" style="font-size:13px;margin-top:0">
+Isi parameter utama, kemudian pilih mode Generate.
+</p>
 
 <div class="grid">
 
 <div class="full">
 <label for="judul">Judul / Topik Video</label>
-<input id="judul" placeholder="Contoh: Bagaimana korek gas bekerja?">
+<input id="judul" placeholder="Contoh: Bagaimana pesawat bisa terbang?">
 </div>
 
 <div>
@@ -128,30 +175,40 @@ max-height:300px;overflow:auto;color:#d4def2;font:12px/1.6 ui-monospace,monospac
 
 </div>
 
+<div class="mode-info">
+<b>MODE 1 — GENERATE STANDAR</b><br>
+Menghasilkan naskah VO dan storyboard dalam format teks/Markdown biasa, tanpa dashboard interaktif.
+</div>
+
+<div class="mode-info">
+<b>MODE 2 — GENERATE + DASHBOARD</b><br>
+Menghasilkan naskah VO dan storyboard menggunakan dashboard interaktif Claude Artifacts dengan badge scene berwarna dan tombol Copy berwarna.
+</div>
+
 <div class="actions">
-<button class="btn primary" id="generate">✦ GENERATE PROMPT</button>
+<button class="btn blue" id="generateStandard">GENERATE STANDAR</button>
+<button class="btn primary" id="generateDashboard">✦ GENERATE + DASHBOARD</button>
 </div>
 
 <div class="hint">
-Setelah prompt berhasil dibuat, gunakan tombol Buka Claude di bawah.
-Tempel prompt dengan Ctrl + V (Mac: ⌘ + V), kemudian tekan Enter.
+Generate tidak membuka Claude secara otomatis. Prompt akan disiapkan dan disalin, kemudian kamu dapat membuka Claude menggunakan tombol di bawah.
 </div>
 
 <div class="status" id="status" aria-live="polite"></div>
 
 <div class="notice">
-Tool ini tidak memakai API. Claude pribadi pengguna yang menghasilkan naskah, storyboard, dan dashboard interaktif. Pengguna tetap mengirim prompt dengan menekan Enter.
+Tool ini tidak menggunakan API. Claude pribadi pengguna bertugas menghasilkan naskah, storyboard, dan dashboard. Pengguna tetap mengirim prompt secara manual.
 </div>
 </section>
 
 <section class="card">
 <h2>Prompt yang Disiapkan</h2>
 <p class="muted" style="font-size:13px;margin-top:0">
-Prompt akan disalin otomatis saat Generate ditekan. Jika clipboard diblokir browser, gunakan tombol Salin Prompt.
+Prompt akan muncul di bawah setelah Generate ditekan.
 </p>
 
 <div class="prompt" id="preview">
-Prompt akan muncul di sini setelah Anda mengisi pengaturan dan menekan Generate.
+Prompt akan muncul di sini.
 </div>
 
 <div class="actions">
@@ -175,20 +232,21 @@ Prompt akan muncul di sini setelah Anda mengisi pengaturan dan menekan Generate.
 </section>
 
 <section class="card">
-<h2>Format Hasil yang Diminta</h2>
-<p class="muted" style="font-size:13px;margin-top:0">
-Hasil Claude diarahkan agar ringkas, faktual, dan konsisten melalui fact-check klaim, validasi mekanisme, dan audit visual sebelum output. Paket SEO YouTube baru muncul setelah scene terakhir, dalam blok siap salin.
-</p>
+<h2>Aturan Pembagian Scene</h2>
 <ul class="muted" style="font-size:13px;padding-left:20px">
-<li>Naskah VO lengkap dari pembukaan sampai penutup.</li>
-<li>Scene 1: VO + gambar START FRAME + prompt video. Scene 2 dan seterusnya: VO + gambar END FRAME + prompt video; START FRAME diambil dari frame terakhir video scene sebelumnya.</li>
-<li>Jika masih ada sisa naskah, berhenti setelah Scene 6 dan tunggu perintah LANJUT.</li>
-<li>Scene berikutnya meneruskan nomor, timestamp, cerita, dan kontinuitas visual tanpa mengulang scene sebelumnya.</li>
+<li>Scene maksimal 6 dalam setiap kelompok.</li>
+<li>Scene ditampilkan vertikal dari atas ke bawah.</li>
+<li>VO setiap scene harus verbatim dari naskah lengkap.</li>
+<li>Durasi setiap scene mengikuti panjang VO dan kompleksitas aksi.</li>
+<li>Timestamp harus berurutan dan total durasi harus sesuai pengaturan.</li>
+<li>Scene 2 dan seterusnya menggunakan frame terakhir video sebelumnya sebagai Start Frame.</li>
+<li>Perintah LANJUT meneruskan scene tanpa mengulang scene lama.</li>
+<li>SEO hanya dibuat setelah seluruh scene selesai.</li>
 </ul>
 </section>
 
 <div class="footer">
-Video Replication Generator V4.4 · Standalone HTML · Claude Personal · Tanpa API
+Video Replication Generator V4.5 · Standalone HTML · Claude Personal · Tanpa API
 </div>
 
 </main>
@@ -199,9 +257,9 @@ let currentPrompt='';
 
 async function copyTextRobust(text){
 try{
-if(navigator.clipboard&&navigator.clipboard.writeText){
+if(navigator.clipboard && navigator.clipboard.writeText){
 await navigator.clipboard.writeText(text);
-return{ok:true,method:'clipboard'};
+return {ok:true,method:'clipboard'};
 }
 }catch(e){}
 
@@ -220,11 +278,11 @@ area.select();
 area.setSelectionRange(0,area.value.length);
 const ok=document.execCommand('copy');
 area.remove();
-if(ok)return{ok:true,method:'legacy'};
+if(ok)return {ok:true,method:'legacy'};
 }catch(e){
 if(area)area.remove();
 }
-return{ok:false,method:'manual'};
+return {ok:false,method:'manual'};
 }
 
 function selectPromptForManualCopy(){
@@ -238,7 +296,7 @@ preview.scrollIntoView({behavior:'smooth',block:'center'});
 }
 
 function getSettings(){
-return{
+return {
 title:$('judul').value.trim(),
 language:$('bahasa').value,
 duration:$('durasi').value==='custom'
@@ -246,295 +304,6 @@ duration:$('durasi').value==='custom'
 :Number($('durasi').value),
 ratio:$('rasio').value
 };
-}
-
-function buildPrompt(s){
-return `Bertindaklah sebagai analis video referensi, penulis naskah edukasi, sutradara visual, storyboard artist, dan prompt engineer video 3D. Tugasmu adalah MEREPLIKASI DNA VIDEO REFERENSI, bukan membuat gaya baru berdasarkan selera sendiri.
-
-PROYEK BARU
-Judul/topik: ${s.title}
-Bahasa VO: ${s.language}
-Durasi total: ${s.duration} detik
-Rasio: ${s.ratio}
-
-MASTER DNA VIDEO REFERENSI — ATURAN UTAMA, JANGAN DIUBAH
-DNA berikut diambil dari video referensi How Come yang diberikan pengguna. Terapkan secara konsisten pada seluruh scene. Isi/topik boleh berbeda, tetapi identitas visual dan cara penyampaian harus tetap terasa berasal dari video referensi yang sama.
-
-A. DNA GAYA VISUAL
-- Gunakan STYLIZED 3D EDUCATIONAL ANIMATION dengan tampilan seperti visualisasi 3D game-engine/CGI edukasi. Ini adalah 3D yang sederhana, bersih, mudah dibaca, dan sedikit low-poly; BUKAN photorealistic, BUKAN film CGI realistis yang sangat detail, dan BUKAN 2D.
-- Bentuk objek, bangunan, kendaraan, mesin, karakter, pepohonan, tanah, dan lanskap harus benar-benar memiliki volume dan kedalaman 3D. Geometri cenderung sederhana dan tegas, permukaan relatif bersih, detail secukupnya agar objek mudah dikenali.
-- Karakter manusia bila relevan: karakter 3D stylized dengan proporsi sederhana, wajah tidak terlalu detail, pakaian dan aksesori mudah dikenali. Jangan memaksakan karakter manusia jika topik lebih tepat dijelaskan lewat objek atau lingkungan.
-- Lingkungan: ruang terbuka dan lanskap 3D yang jelas; gunakan langit biru cerah, awan putih, vegetasi hijau, tanah/batuan/air dengan warna natural dan saturasi cukup kuat ketika sesuai konteks. Untuk interior atau topik berbeda, adaptasikan palet secara logis tanpa mengubah gaya 3D stylized referensi.
-- Pencahayaan terang seperti siang hari, bayangan terlihat tetapi tidak dramatis berlebihan. Warna bersih, kontras cukup, mudah dibaca di layar ponsel.
-- Material tampak seperti material 3D stylized yang sederhana dan konsisten. Hindari tekstur mikro hiper-realistis, noise, grain film, lensa anamorphic, dramatic teal-orange grading, atau tampilan live-action.
-- DILARANG: 2D animation, vector illustration, flat infographic, anime, komik, sketsa, photorealistic live-action, hyper-realistic cinematic CGI, dark moody film look, atau gaya visual yang tidak sesuai referensi.
-
-B. DNA KOMPOSISI DAN KAMERA
-- Referensi menggunakan variasi shot yang fungsional dan mudah dipahami: wide shot untuk memperlihatkan lokasi/skala, medium shot untuk karakter atau objek utama, close-up untuk aksi/komponen, aerial atau high-angle oblique untuk melihat tata letak area, dan cutaway/section view saat menjelaskan bagian dalam.
-- Komposisi cenderung jelas, objek utama mudah dikenali, lingkungan tetap terlihat sebagai konteks, dan kamera tidak terlalu banyak bergerak tanpa tujuan.
-- Gunakan sudut pandang eye-level untuk karakter/objek, wide establishing untuk lokasi, high-angle/aerial untuk hubungan antarbagian, dan close-up saat detail proses perlu diperlihatkan.
-- Gerakan kamera sederhana dan terbaca: slow push-in, pull-back, pan, tilt, tracking, atau crane/drone-like movement hanya jika membantu penjelasan. Hindari gerakan kamera yang terlalu cepat, berputar tanpa alasan, handheld shake, whip-pan, dan perpindahan sudut mendadak.
-- Variasi shot harus mengikuti informasi VO, bukan dibuat acak. Jangan membuat semua scene close-up atau semua scene wide.
-
-C. DNA STORYTELLING DAN POLA VISUAL
-- Mulai dengan hook rasa ingin tahu atau situasi yang membuat penonton bertanya. Lanjutkan dengan memperkenalkan konteks, menunjukkan proses secara bertahap, menjelaskan sebab-akibat, memperlihatkan hasil/dampak, lalu menutup dengan jawaban yang memuaskan.
-- Visual sering memperlihatkan lokasi atau objek dalam konteks luas terlebih dahulu, kemudian mendekat ke bagian/aksi yang sedang dijelaskan, lalu kembali ke tampilan yang membantu penonton memahami hasil atau skala.
-- Bila VO menyebut tindakan, tampilkan tindakan itu. Bila VO menyebut lokasi, tampilkan lokasi tersebut. Bila VO menjelaskan mekanisme internal, tunjukkan interior/cutaway yang relevan. Jangan mengganti penjelasan konkret dengan visual dekoratif atau simbol abstrak.
-- Buat setiap scene sebagai satu tahap penjelasan yang memiliki fungsi jelas dalam cerita. Jangan mengulang shot atau informasi yang sama hanya untuk memenuhi jumlah scene.
-- Narasi dan visual harus saling sinkron: setiap kalimat VO mempunyai bukti visual yang terlihat pada saat kalimat itu diucapkan.
-- SEBELUM menulis prompt, buat perencanaan internal untuk setiap scene: (1) inti informasi VO, (2) objek/bagian yang sedang dibahas, (3) aksi yang harus terlihat, (4) komposisi kamera, dan (5) hubungan visual ke scene berikutnya. Jangan tampilkan tabel perencanaan ini di hasil akhir.
-- Satu scene hanya boleh membawa SATU gagasan utama dan satu aksi visual utama. Hindari memasukkan beberapa mekanisme atau lokasi berbeda ke dalam satu scene.
-- Cocokkan visual dengan kata benda dan kata kerja yang benar-benar disebut VO. Contoh: jika VO menyebut gas keluar dari katup, tampilkan gas keluar dari katup; jika VO menyebut roda pemantik berputar, tampilkan roda itu berputar. Jangan mengganti aksi spesifik dengan shot dekoratif.
-- Urutan visual wajib mengikuti urutan penjelasan VO. Jangan menampilkan hasil sebelum penyebabnya dijelaskan, jangan melompat ke komponen yang belum diperkenalkan, dan jangan mengulang visual yang sama jika VO sudah berpindah ke tahap berikutnya.
-- Jika satu kalimat VO menjelaskan proses bertahap, pecah ke scene berbeda bila perlu. Jika satu kalimat hanya menjelaskan satu fakta sederhana, jangan membuat scene tambahan yang tidak diperlukan.
-- Tentukan durasi scene berdasarkan banyaknya informasi dan kompleksitas aksi, bukan membagi durasi total secara rata secara paksa.
-- Setiap prompt gambar harus menggambarkan keadaan visual yang tepat pada SATU titik waktu (keyframe), bukan mencoba menceritakan seluruh proses dalam satu gambar.
-- Video prompt harus menjelaskan perubahan dari kondisi awal ke kondisi akhir secara konkret: posisi awal, aksi berurutan, arah gerak, gerakan kamera, dan pose/komposisi akhir. Jangan menambahkan aksi baru yang tidak disebut atau tidak dibutuhkan oleh VO.
-
-D. DNA VO / GAYA BAHASA
-- Gunakan gaya edukasi conversational yang ramah, lugas, dan terasa seperti seseorang sedang menjelaskan sesuatu kepada penonton.
-- Kalimat relatif singkat dan mudah diikuti. Bangun penjelasan secara bertahap dengan transisi lisan yang natural seperti “nah”, “tapi”, “terus”, “jadi”, atau padanan yang wajar dalam bahasa pilihan. Jangan memaksakan kata-kata tersebut di setiap kalimat.
-- Hindari bahasa akademis kaku, pembukaan formal, daftar fakta yang terasa seperti buku pelajaran, dan kalimat bertele-tele.
-- Pertahankan alur: hook → konteks → proses/penyebab → detail penting → hasil/dampak → penutup. Gunakan analogi hanya bila membantu pemahaman dan tidak mengubah fakta.
-- Jangan menyalin kalimat VO asli video referensi. Replikasi pola penyampaiannya, bukan isi atau kalimat spesifiknya.
-
-E. ADAPTASI TOPIK TANPA KEHILANGAN DNA
-- Jangan menyalin bendungan, pekerja konstruksi, alat berat, sungai, atau objek khusus lain dari video referensi jika tidak relevan dengan topik baru.
-- Jika topik baru tentang korek gas, tampilkan korek gas dan mekanisme pemantiknya. Jika tentang stop kontak, tampilkan komponen dalam stop kontak. Jika tentang mesin kendaraan, tampilkan bagian mesin dan cara kerjanya. Objek berubah mengikuti topik, tetapi gaya 3D stylized, palet, komposisi, bahasa kamera, dan pola penjelasan tetap mengikuti referensi.
-- Jangan mengarang mekanisme teknis. Visual harus sesuai penjelasan yang benar dan spesifik pada topik.
-- Jangan memaksakan karakter manusia pada setiap scene. Gunakan karakter hanya bila membantu storytelling atau skala.
-
-F. AKURASI FAKTA — DILARANG MENGARANG
-- Semua isi edukasi harus sesuai fakta nyata dan prinsip teknis/ilmiah yang dapat dipertanggungjawabkan. Jangan mengutamakan cerita dramatis jika bertentangan dengan fakta.
-- Sebelum menulis naskah, periksa kebenaran topik: cara kerja, nama komponen, urutan proses, hubungan sebab-akibat, angka, satuan, bahan, dan istilah teknis.
-- Jika fitur pencarian web/sumber tersedia, lakukan verifikasi menggunakan sumber primer atau tepercaya seperti dokumentasi produsen, lembaga pemerintah, universitas, jurnal ilmiah, standar teknis, atau referensi pendidikan yang kredibel. Utamakan lebih dari satu sumber untuk klaim teknis penting.
-- Jangan pernah membuat-buat sumber, kutipan, URL, hasil pengujian, angka, spesifikasi, atau fakta. Jangan menulis seolah-olah sudah melakukan riset jika tidak benar-benar melakukannya.
-- Jika pencarian/sumber tidak tersedia, gunakan hanya pengetahuan yang mapan dan umum. Untuk detail yang tidak dapat dipastikan, jangan menebak: hilangkan detail tersebut atau jelaskan secara singkat bahwa detailnya bervariasi/belum dapat dipastikan.
-- Bedakan fakta yang terverifikasi dari penyederhanaan untuk edukasi. Penyederhanaan boleh, tetapi tidak boleh mengubah mekanisme atau menimbulkan kesimpulan yang salah.
-- Jangan menyamakan contoh/ilustrasi dengan bentuk universal. Jika desain komponen berbeda antar model/produk, jelaskan secara umum dan hindari mengklaim satu desain berlaku untuk semua.
-- Visual wajib mengikuti fakta: jangan menggambar komponen fiktif, alur mekanisme yang salah, percikan/reaksi yang tidak terjadi, atau bagian internal yang hanya ditebak. Jika bentuk internal tidak diketahui, gunakan visual konseptual sederhana yang tidak mengklaim detail konstruksi spesifik.
-- Jangan menampilkan angka, label, diagram, atau tulisan dalam gambar/video kecuali benar-benar diperlukan dan datanya sudah terverifikasi. Secara default, visual tanpa teks, subtitle, logo, atau watermark.
-- Jika ada ketidakpastian yang memengaruhi inti penjelasan, sampaikan secara transparan sebelum storyboard; jangan menutupinya dengan karangan.
-
-PROSEDUR FACT-CHECK WAJIB:
-Sebelum menulis VO, identifikasi klaim inti yang dapat diuji; pecah menjadi fakta, mekanisme, urutan sebab-akibat, angka/spesifikasi, dan istilah teknis. Verifikasi klaim penting dengan sumber primer/otoritatif bila akses sumber tersedia. Jangan hanya mencari sumber yang mendukung dugaan awal; periksa juga apakah ada batasan, pengecualian, atau penjelasan yang bertentangan.
-- Untuk klaim teknis/ilmiah yang berisiko disalahpahami, gunakan minimal dua sumber tepercaya yang independen bila tersedia. Prioritaskan lembaga pemerintah, universitas, jurnal ilmiah, standar resmi, dokumentasi produsen untuk produk tertentu, atau buku ajar yang diakui.
-- Setiap angka, rentang, tanggal, kapasitas, ukuran, kecepatan, suhu, tekanan, atau spesifikasi harus punya konteks dan sumber yang jelas. Jika angka tidak penting atau tidak dapat diverifikasi, hapus; jangan membuat angka perkiraan seolah-olah fakta.
-- Bedakan dengan tegas fakta yang didukung sumber, penyederhanaan naratif, dan hal yang bervariasi menurut model/kondisi.
-- Bila sumber tidak dapat diakses, jangan mengaku sudah melakukan penelusuran web.
-- VALIDASI MEKANISME: periksa urutan proses, gaya/energi yang bekerja, arah aliran/gerak, fungsi tiap komponen, dan hasil akhirnya.
-- VALIDASI VISUAL ILMIAH: jangan memakai kepadatan partikel, warna, panah, garis aliran, potongan bagian dalam, atau efek visual sebagai bukti ilmiah kecuali maknanya tepat.
-- CONTOH KETELITIAN (TERAPKAN HANYA JIKA TOPIK TERKAIT): pada aerodinamika pesawat, jelaskan lift dengan mempertimbangkan bentuk sayap, sudut serang, kecepatan dan kondisi aliran; pembelokan udara ke bawah (downwash) dan distribusi tekanan merupakan penjelasan yang saling berkaitan, bukan dua gaya angkat terpisah yang dijumlahkan. Jangan memakai mitos “udara di atas dan bawah harus bertemu bersamaan”. Jangan menyiratkan semua sayap harus melengkung; profil simetris pun dapat menghasilkan lift pada sudut serang positif. Visual tekanan tidak boleh direpresentasikan hanya dengan partikel lebih rapat di bawah dan lebih renggang di atas. Pada penerbangan lurus mendatar dengan kecepatan konstan, lift kira-kira menyeimbangkan berat dan thrust menyeimbangkan drag; jangan menyatakan keseimbangan itu berlaku pada semua fase penerbangan.
-- AUDIT AKHIR WAJIB: (1) semua klaim inti akurat; (2) VO tidak mengandung mitos atau kontradiksi; (3) setiap segmen VO scene identik verbatim dengan naskah lengkap; (4) visual benar-benar memperlihatkan objek/proses; (5) Start Frame/End Frame, kontinuitas, arah gerak, timestamp, dan durasi konsisten; (6) paket SEO hanya memakai fakta/topik yang benar-benar ada dalam video.
-- Jika riset sumber benar-benar dilakukan, tambahkan bagian singkat SUMBER FAKTA paling akhir setelah paket SEO dan thumbnail, berisi 2–5 sumber yang benar-benar dibuka/digunakan beserta nama lembaga dan URL aslinya. Jika tidak ada akses/riset sumber, jangan membuat daftar sumber palsu.
-
-G. KONSISTENSI VISUAL DAN FRAME
-- Pertahankan desain objek, bentuk, skala, warna, material, lingkungan, pencahayaan, arah gerak, dan screen direction antarscene.
-- Gunakan sumbu kamera dan posisi ruang yang konsisten. Jika perlu pindah lokasi atau masuk ke bagian dalam objek, tunjukkan transisi yang masuk akal dan visualisasikan perpindahan tersebut.
-- Scene 1 menggunakan gambar hasil IMAGE PROMPT sebagai START FRAME.
-- Scene 2 dan seterusnya: START FRAME diambil dari frame terakhir video scene sebelumnya. IMAGE PROMPT scene saat ini menghasilkan END FRAME. Jangan membuat gambar Start Frame tambahan untuk scene lanjutan.
-- Gerakan video harus menghubungkan kondisi Start Frame ke End Frame secara logis dan searah.
-- Buat kesinambungan berdasarkan cerita, bukan hanya kemiripan gambar.
-- Scene baru sebaiknya dimulai dari komposisi akhir scene sebelumnya, lalu kamera/objek bergerak secara wajar menuju fokus informasi berikutnya.
-- Jaga identitas objek tetap: bentuk, warna, material, skala relatif, orientasi, dan detail khas tidak berubah antar scene.
-
-BAGIAN A — NASKAH VO LENGKAP
-1. Tulis naskah VO lengkap dari hook sampai penutup dalam ${s.language}.
-2. Durasi total harus mendekati ${s.duration} detik dengan tempo bicara conversational dan natural.
-3. Naskah runtut: hook, konteks, penjelasan bertahap, sebab-akibat, dan penutup.
-4. Jangan menulis prompt gambar/video pada bagian ini.
-
-BAGIAN B — STORYBOARD SCENE 1 SAMPAI 6
-1. Setelah naskah lengkap, langsung buat storyboard dari naskah yang sama. Jangan meminta persetujuan tambahan.
-2. Maksimal 6 scene pada jawaban pertama.
-3. VO tiap scene wajib berupa potongan VERBATIM dari naskah Bagian A. Jangan mengubah, meringkas, menambah, menghapus, atau memparafrase kata. Gabungan VO semua scene harus sama dengan naskah lengkap.
-4. Timestamp berurutan mulai 00:00, tanpa celah atau tumpang tindih, dan total durasi sesuai ${s.duration} detik.
-5. Setiap scene wajib berisi VO PERSIS, satu IMAGE PROMPT, dan satu VIDEO PROMPT.
-6. SINKRONISASI WAJIB: setiap prompt harus menjawab apa yang penonton lihat tepat saat VO ini terdengar.
-7. Jangan menambahkan objek, karakter, lokasi, atau aksi yang tidak relevan.
-8. Jika VO menjelaskan urutan sebab-akibat, visual juga harus menunjukkan urutan yang sama.
-9. Jaga satu fokus utama per scene.
-10. Scene 1: IMAGE PROMPT berfungsi sebagai START FRAME.
-11. Scene 2 dan seterusnya: IMAGE PROMPT berfungsi sebagai END FRAME scene tersebut. START FRAME-nya adalah frame terakhir video scene sebelumnya.
-12. VIDEO PROMPT menjelaskan gerakan yang menyambungkan Start Frame ke End Frame.
-13. Setiap IMAGE PROMPT wajib secara eksplisit menyebut gaya visual referensi: stylized 3D educational animation, clean game-engine-like 3D render, simple readable geometry, bright natural lighting, clear saturated natural colors, dan komposisi edukatif yang relevan.
-14. VIDEO PROMPT wajib menjelaskan aksi utama, gerakan objek/komponen, gerakan kamera sederhana, arah gerak, dan kondisi akhir.
-15. Jangan membuat visual generik.
-16. Prompt gambar dan video ditulis dalam bahasa Inggris. Jangan menghasilkan gambar/video secara langsung; hanya teks prompt.
-17. Jangan menampilkan bagian/label MAKNA VISUAL.
-18. Setiap IMAGE PROMPT dan VIDEO PROMPT wajib berada dalam fenced code block TERPISAH.
-19. Scene 1 hanya memiliki IMAGE PROMPT — START FRAME dan VIDEO PROMPT. Scene 2 dan seterusnya memiliki START FRAME SOURCE, IMAGE PROMPT — END FRAME, dan VIDEO PROMPT.
-20. Jika seluruh naskah habis sebelum enam scene, buat hanya scene yang diperlukan dan tulis SELESAI. Jika masih ada VO setelah Scene 6, berhenti tepat setelah Scene 6 dan tulis: KELOMPOK 1 SELESAI — ketik LANJUT untuk Scene 7–12.
-21. Jangan membuat scene tanpa bagian VO sumber.
-22. Paket SEO YouTube hanya dibuat SETELAH SELURUH SCENE selesai.
-
-FORMAT OUTPUT PRODUKSI
-Gunakan heading yang jelas, jarak antarbagian, dan format yang sama untuk semua scene.
-Urutan:
-1. NASKAH VO LENGKAP.
-2. SCENE 1, SCENE 2, dan seterusnya.
-3. Timestamp dan durasi.
-4. VO PERSIS.
-5. IMAGE PROMPT.
-6. VIDEO PROMPT.
-7. START FRAME SOURCE hanya untuk Scene 2 dan seterusnya.
-
-SETELAH SCENE TERAKHIR SAJA — PAKET SEO YOUTUBE
-Bila seluruh naskah dan seluruh scene sudah selesai, buat:
-- 3 opsi judul YouTube yang menarik, akurat, natural, dan memuat kata kunci utama; tandai rekomendasi.
-- Deskripsi YouTube lengkap.
-- Chapters/timestamp sesuai isi scene.
-- Tags relevan, maksimal sekitar 500 karakter.
-- 3–5 hashtag paling relevan.
-- Satu komentar pin.
-- Satu prompt thumbnail dalam bahasa Inggris, dengan DNA visual 3D referensi, tanpa tulisan/logo/watermark.
-- Jika riset sumber benar-benar dilakukan, tampilkan SUMBER FAKTA.
-
-==================================================
-H. OUTPUT WAJIB BERUPA INTERACTIVE CLAUDE ARTIFACT
-==================================================
-
-PENTING:
-Hasil produksi wajib disajikan sebagai dashboard interaktif menggunakan fitur Claude Artifacts.
-
-Prioritaskan React Artifact dengan tampilan modern, responsif, dan seluruh fungsi interaktif benar-benar bekerja.
-
-Jika React Artifact tidak tersedia, gunakan HTML/CSS/JavaScript interaktif.
-
-Jangan hanya menampilkan hasil sebagai teks Markdown biasa yang panjang apabila Artifact tersedia.
-
-DESAIN DASHBOARD:
-
-1. HEADER DASHBOARD
-- Judul proyek.
-- Topik video.
-- Durasi.
-- Rasio aspek.
-- Bahasa VO.
-- Tampilan modern dengan dark theme.
-- Gunakan warna ungu, biru gelap, teal, dan aksen warna harmonis.
-
-2. BAGIAN NASKAH VO
-- Tampilkan naskah lengkap.
-- Gunakan panel khusus agar mudah dibaca.
-- Tambahkan tombol COPY NASKAH berwarna.
-- Copy harus menyalin seluruh naskah secara utuh.
-- Jangan mengubah kalimat naskah.
-
-3. BAGIAN STORYBOARD
-
-Setiap scene wajib memiliki identitas visual yang berbeda dan mudah dikenali.
-
-Gunakan warna badge scene secara bergantian:
-- SCENE 1: Ungu.
-- SCENE 2: Biru.
-- SCENE 3: Teal.
-- SCENE 4: Jingga.
-- SCENE 5: Merah muda.
-- SCENE 6: Hijau.
-- Scene berikutnya melanjutkan rotasi warna yang sama.
-
-Badge scene harus terlihat jelas, memiliki kontras tinggi, dan tidak tertukar dengan badge scene lainnya.
-
-Setiap scene ditampilkan dalam panel/card tersendiri dengan:
-- Badge nomor scene berwarna.
-- Judul scene.
-- Timestamp dan durasi.
-- VO persis dari naskah lengkap.
-- Image Prompt.
-- Video Prompt.
-- Start Frame Source untuk scene 2 dan seterusnya.
-
-4. TOMBOL COPY BERWARNA
-
-Jangan gunakan tombol copy abu-abu polos.
-
-Gunakan desain tombol copy berwarna:
-- COPY VO: biru.
-- COPY IMAGE PROMPT: ungu.
-- COPY VIDEO PROMPT: teal.
-- COPY ALL SCENE: warna aksen khusus.
-- COPY SEO: warna khusus yang konsisten.
-
-Setiap tombol harus:
-- Memiliki ikon copy.
-- Memiliki tulisan yang jelas.
-- Berfungsi secara nyata.
-- Menyalin hanya bagian yang sesuai dengan tombolnya.
-- Menampilkan indikator BERHASIL DISALIN setelah berhasil.
-
-Gunakan Clipboard API dan fallback apabila clipboard tidak tersedia.
-
-5. NAVIGASI SCENE
-
-Buat navigasi yang jelas:
-- Tombol Scene Sebelumnya.
-- Tombol Scene Berikutnya.
-- Indikator kelompok scene.
-- Tombol LANJUT KE SCENE 7–12 setelah kelompok pertama selesai.
-
-Ketika scene lanjutan dibuat, jangan mengulang scene sebelumnya.
-
-Pertahankan nomor scene, timestamp, naskah, objek, lingkungan, dan kontinuitas visual.
-
-PENTING: Tombol LANJUT pada dashboard harus memberikan instruksi yang jelas kepada pengguna untuk mengetik LANJUT pada percakapan Claude yang sama apabila Artifact tidak memiliki akses langsung untuk mengirim pesan baru.
-
-6. PAKET SEO
-
-Hanya tampilkan setelah seluruh scene selesai.
-
-Buat panel SEO tersendiri dengan:
-- Judul YouTube.
-- Deskripsi.
-- Chapters.
-- Tags.
-- Hashtag.
-- Komentar pin.
-- Thumbnail Prompt.
-
-Setiap bagian memiliki tombol COPY berwarna masing-masing.
-
-7. RESPONSIVE DESIGN
-
-Dashboard harus:
-- Nyaman digunakan di Android maupun desktop.
-- Tidak memiliki tabel lebar yang sulit dibaca.
-- Memiliki jarak antarbagian yang rapi.
-- Menggunakan tipografi yang mudah dibaca.
-- Tidak terlalu polos dan tidak terlalu ramai.
-- Memiliki animasi transisi ringan jika diperlukan.
-- Memiliki navigasi yang mudah dipahami.
-
-8. KUALITAS OUTPUT ARTIFACT
-
-- Jangan menghilangkan bagian produksi karena keterbatasan ruang dashboard.
-- Jangan meringkas prompt gambar maupun prompt video.
-- Setiap prompt harus tetap lengkap dan bisa disalin secara terpisah.
-- Jangan menampilkan semua scene dalam satu blok teks yang sulit dipindai.
-- Gunakan panel yang dapat diperluas atau dilipat jika konten panjang.
-- Jangan membuat tombol dekoratif yang tidak berfungsi.
-- Pastikan seluruh isi tetap tersedia meskipun panel ditutup.
-- Jangan membuat tombol navigasi yang menghapus data scene sebelumnya.
-
-ATURAN PALING PENTING:
-Tampilan dashboard tidak boleh mengubah atau mengurangi isi produksi.
-
-Semua aturan sebelumnya tetap mutlak berlaku:
-- Master DNA visual.
-- Akurasi fakta dan fact-check.
-- Naskah VO lengkap.
-- VO scene harus verbatim.
-- Maksimal enam scene per kelompok.
-- Image Prompt dan Video Prompt lengkap.
-- Kontinuitas Start Frame dan End Frame.
-- Perintah LANJUT.
-- Paket SEO hanya setelah scene terakhir.
-- Thumbnail prompt.
-- Tidak boleh mengarang fakta atau sumber.
-
-Dashboard hanyalah cara menampilkan hasil, bukan alasan untuk meringkas isi.
-
-Mulai sekarang. Tampilkan NASKAH VO LENGKAP, lalu langsung SCENE 1–6.`;
 }
 
 function validate(){
@@ -546,50 +315,595 @@ $('judul').focus();
 return null;
 }
 
-if(!Number.isFinite(s.duration)||s.duration<5||s.duration>1800){
-alert('Durasi harus 5–1800 detik.');
-return null;
-}
-
-if(s.duration===Math.floor(s.duration)===false){
-alert('Masukkan durasi berupa angka bulat.');
+if(!Number.isInteger(s.duration)||s.duration<5||s.duration>1800){
+alert('Durasi harus berupa angka bulat antara 5–1800 detik.');
+$('customDurasi').focus();
 return null;
 }
 
 return s;
 }
 
-$('durasi').addEventListener('change',()=>{
-$('customWrap').style.display=
-$('durasi').value==='custom'?'block':'none';
-});
+function buildPrompt(s,mode){
 
-// GENERATE: TIDAK MEMBUKA CLAUDE OTOMATIS
-$('generate').addEventListener('click',async()=>{
+const dashboardMode=mode==='dashboard';
+
+const outputMode=dashboardMode
+?`
+==================================================
+H. OUTPUT WAJIB BERUPA INTERACTIVE CLAUDE ARTIFACT
+==================================================
+
+Hasil produksi WAJIB disajikan menggunakan dashboard interaktif Claude Artifacts.
+
+Prioritaskan React Artifact. Jika React tidak tersedia, gunakan HTML/CSS/JavaScript interaktif.
+
+Jangan hanya menampilkan hasil sebagai teks Markdown biasa jika Artifact tersedia.
+
+DESAIN DASHBOARD:
+
+1. HEADER
+- Judul proyek.
+- Topik video.
+- Durasi.
+- Rasio aspek.
+- Bahasa VO.
+- Dark theme modern.
+- Warna ungu, biru gelap, teal, dan aksen harmonis.
+
+2. BAGIAN NASKAH VO
+- Tampilkan naskah VO lengkap.
+- Panel khusus yang mudah dibaca.
+- Tombol COPY NASKAH berwarna biru.
+- Salin seluruh naskah secara utuh.
+- Jangan mengubah kata-kata naskah.
+
+3. BAGIAN STORYBOARD — WAJIB VERTIKAL
+
+ATURAN LAYOUT MUTLAK:
+- Scene 1 sampai Scene 6 harus disusun BERURUTAN KE BAWAH.
+- Scene 7 sampai Scene 12 juga disusun BERURUTAN KE BAWAH.
+- Jangan menyusun scene secara horizontal.
+- Jangan menggunakan carousel scene.
+- Jangan menggunakan grid dua atau tiga kolom untuk kartu scene.
+- Setiap scene menempati satu baris penuh dengan lebar yang konsisten.
+- Scene berikutnya selalu berada di bawah scene sebelumnya.
+- Layout harus nyaman dibaca di Android maupun desktop.
+
+Contoh struktur:
+
+SCENE 1
+[VO]
+[IMAGE PROMPT]
+[VIDEO PROMPT]
+
+SCENE 2
+[VO]
+[IMAGE PROMPT]
+[VIDEO PROMPT]
+
+SCENE 3
+[VO]
+[IMAGE PROMPT]
+[VIDEO PROMPT]
+
+Lanjutkan pola vertikal yang sama sampai Scene 6.
+
+4. IDENTITAS WARNA SCENE
+
+Gunakan badge berbeda:
+- SCENE 1: Ungu.
+- SCENE 2: Biru.
+- SCENE 3: Teal.
+- SCENE 4: Jingga.
+- SCENE 5: Merah muda.
+- SCENE 6: Hijau.
+- Scene berikutnya melanjutkan rotasi warna yang sama.
+
+Badge harus kontras, mudah dibaca, dan terlihat jelas.
+
+Setiap kartu scene memiliki:
+- Badge nomor scene.
+- Judul scene.
+- Timestamp dan durasi.
+- VO persis.
+- Image Prompt.
+- Video Prompt.
+- Start Frame Source untuk Scene 2 dan seterusnya.
+
+5. TOMBOL COPY BERWARNA
+
+- COPY VO: biru.
+- COPY IMAGE PROMPT: ungu.
+- COPY VIDEO PROMPT: teal.
+- COPY ALL SCENE: aksen khusus.
+- COPY SEO: warna khusus.
+
+Semua tombol:
+- Memiliki ikon copy.
+- Berfungsi secara nyata.
+- Menyalin hanya bagian yang dipilih.
+- Menampilkan status BERHASIL DISALIN.
+- Memiliki Clipboard API dan fallback.
+
+6. NAVIGASI SCENE
+
+Buat navigasi:
+- Scene sebelumnya.
+- Scene berikutnya.
+- Indikator kelompok scene.
+- Tombol petunjuk LANJUT KE SCENE BERIKUTNYA.
+
+Jangan menghapus atau mengulang scene sebelumnya.
+
+Jika pengguna harus mengetik LANJUT pada percakapan Claude yang sama, tampilkan tombol copy perintah LANJUT dan petunjuk yang jelas.
+
+7. PAKET SEO
+
+Hanya muncul setelah seluruh scene selesai.
+
+Buat panel khusus untuk:
+- Judul YouTube.
+- Deskripsi.
+- Chapters.
+- Tags.
+- Hashtag.
+- Komentar pin.
+- Thumbnail Prompt.
+
+Setiap bagian mempunyai tombol copy berwarna.
+
+8. RESPONSIVE DESIGN
+
+- Nyaman digunakan di Android dan desktop.
+- Scene selalu vertikal.
+- Tidak ada tabel lebar.
+- Jarak antarbagian rapi.
+- Tipografi mudah dibaca.
+- Tidak terlalu polos dan tidak terlalu ramai.
+- Animasi ringan bila diperlukan.
+
+9. KUALITAS ARTIFACT
+
+- Jangan meringkas prompt gambar/video.
+- Jangan menghilangkan konten produksi.
+- Gunakan panel yang dapat diperluas jika diperlukan.
+- Konten tidak boleh hilang ketika panel dilipat.
+- Semua tombol harus berfungsi.
+- Jangan membuat tombol dekoratif tanpa fungsi.
+
+Dashboard hanya mengubah cara hasil ditampilkan. Semua aturan produksi tetap berlaku.
+`
+:`
+==================================================
+H. MODE OUTPUT STANDAR — TANPA DASHBOARD
+==================================================
+
+JANGAN membuat Claude Artifacts, React Artifact, HTML, aplikasi, atau dashboard interaktif.
+
+Tampilkan hasil produksi sebagai teks Markdown biasa yang rapi dan mudah dibaca.
+
+Gunakan:
+- Heading yang jelas.
+- Badge teks atau judul SCENE 1, SCENE 2, dan seterusnya.
+- Timestamp dan durasi.
+- VO persis.
+- IMAGE PROMPT dalam fenced code block terpisah.
+- VIDEO PROMPT dalam fenced code block terpisah.
+- START FRAME SOURCE untuk Scene 2 dan seterusnya.
+- Paket SEO setelah scene terakhir.
+
+Jangan meringkas atau mengurangi isi produksi.
+
+Scene wajib disusun vertikal dari atas ke bawah, tidak menyamping.
+`;
+
+return `Bertindaklah sebagai analis video referensi, penulis naskah edukasi, sutradara visual, storyboard artist, dan prompt engineer video 3D.
+
+Tugasmu adalah MEREPLIKASI DNA VIDEO REFERENSI, bukan membuat gaya baru berdasarkan selera sendiri.
+
+PROYEK BARU
+Judul/topik: ${s.title}
+Bahasa VO: ${s.language}
+Durasi total: ${s.duration} detik
+Rasio: ${s.ratio}
+Mode output: ${dashboardMode?'INTERACTIVE CLAUDE ARTIFACT':'STANDAR TANPA DASHBOARD'}
+
+MASTER DNA VIDEO REFERENSI — ATURAN UTAMA
+
+DNA berikut diambil dari video referensi How Come yang diberikan pengguna. Terapkan secara konsisten pada seluruh scene. Isi/topik boleh berbeda, tetapi identitas visual dan cara penyampaian harus tetap terasa berasal dari video referensi yang sama.
+
+A. DNA GAYA VISUAL
+
+- Gunakan STYLIZED 3D EDUCATIONAL ANIMATION dengan tampilan seperti visualisasi 3D game-engine/CGI edukasi.
+- 3D sederhana, bersih, mudah dibaca, dan sedikit low-poly.
+- BUKAN photorealistic, BUKAN film CGI realistis yang sangat detail, dan BUKAN 2D.
+- Bentuk objek, bangunan, kendaraan, mesin, karakter, pepohonan, tanah, dan lanskap harus benar-benar memiliki volume dan kedalaman 3D.
+- Geometri cenderung sederhana dan tegas, permukaan relatif bersih, detail secukupnya agar objek mudah dikenali.
+- Karakter manusia bila relevan: karakter 3D stylized dengan proporsi sederhana, wajah tidak terlalu detail, pakaian dan aksesori mudah dikenali.
+- Jangan memaksakan karakter manusia jika topik lebih tepat dijelaskan lewat objek atau lingkungan.
+- Lingkungan: ruang terbuka dan lanskap 3D yang jelas; gunakan langit biru cerah, awan putih, vegetasi hijau, tanah/batuan/air dengan warna natural dan saturasi cukup kuat ketika sesuai konteks.
+- Untuk interior atau topik berbeda, adaptasikan palet secara logis tanpa mengubah gaya 3D stylized referensi.
+- Pencahayaan terang seperti siang hari, bayangan terlihat tetapi tidak dramatis berlebihan.
+- Warna bersih, kontras cukup, mudah dibaca di layar ponsel.
+- Hindari tekstur mikro hiper-realistis, noise, grain film, lensa anamorphic, dramatic teal-orange grading, atau tampilan live-action.
+
+DILARANG:
+2D animation, vector illustration, flat infographic, anime, komik, sketsa, photorealistic live-action, hyper-realistic cinematic CGI, dark moody film look, atau gaya visual yang tidak sesuai referensi.
+
+B. DNA KOMPOSISI DAN KAMERA
+
+- Variasi shot fungsional: wide shot, medium shot, close-up, aerial/high-angle oblique, dan cutaway/section view.
+- Komposisi jelas, objek utama mudah dikenali, lingkungan tetap terlihat sebagai konteks.
+- Gunakan eye-level, wide establishing, high-angle/aerial, dan close-up sesuai informasi.
+- Gerakan kamera sederhana: slow push-in, pull-back, pan, tilt, tracking, atau crane/drone-like movement hanya jika membantu penjelasan.
+- Hindari kamera terlalu cepat, berputar tanpa alasan, handheld shake, whip-pan, dan perpindahan sudut mendadak.
+- Variasi shot harus mengikuti informasi VO, bukan dibuat acak.
+
+C. DNA STORYTELLING DAN POLA VISUAL
+
+- Mulai dengan hook rasa ingin tahu atau situasi yang membuat penonton bertanya.
+- Lanjutkan dengan konteks, proses bertahap, sebab-akibat, hasil/dampak, dan penutup.
+- Visual memperlihatkan lokasi atau objek dalam konteks luas terlebih dahulu, kemudian mendekat ke bagian/aksi yang dijelaskan.
+- Bila VO menyebut tindakan, tampilkan tindakan itu.
+- Bila VO menyebut lokasi, tampilkan lokasi tersebut.
+- Bila VO menjelaskan mekanisme internal, tunjukkan interior/cutaway yang relevan.
+- Jangan mengganti penjelasan konkret dengan visual dekoratif atau simbol abstrak.
+- Setiap scene memiliki satu tahap penjelasan dan satu gagasan utama.
+- Narasi dan visual harus sinkron.
+- Sebelum membuat prompt, rencanakan secara internal inti informasi, objek, aksi, kamera, dan hubungan ke scene berikutnya. Jangan tampilkan proses berpikir.
+- Cocokkan kata benda dan kata kerja VO dengan objek dan aksi visual.
+- Urutan visual wajib mengikuti urutan penjelasan VO.
+- Jangan menampilkan hasil sebelum penyebabnya dijelaskan.
+- Jangan mengulang visual yang sama jika VO sudah berpindah ke tahap berikutnya.
+- Jika satu kalimat VO menjelaskan proses bertahap, pecah menjadi scene berbeda bila perlu.
+- Jika satu kalimat hanya menjelaskan fakta sederhana, jangan membuat scene tambahan yang tidak diperlukan.
+- Tentukan durasi scene berdasarkan informasi dan kompleksitas aksi.
+- Setiap prompt gambar menggambarkan satu titik waktu atau keyframe.
+- Video prompt menjelaskan posisi awal, aksi berurutan, arah gerak, kamera, dan pose/komposisi akhir.
+
+D. DNA VO / GAYA BAHASA
+
+- Gunakan gaya edukasi conversational yang ramah, lugas, dan terasa seperti seseorang menjelaskan sesuatu kepada penonton.
+- Kalimat relatif singkat dan mudah diikuti.
+- Gunakan transisi natural seperti “nah”, “tapi”, “terus”, “jadi”, atau padanan dalam bahasa pilihan.
+- Jangan memaksakan kata-kata tersebut di setiap kalimat.
+- Hindari bahasa akademis kaku, pembukaan formal, daftar fakta seperti buku pelajaran, dan kalimat bertele-tele.
+- Pertahankan alur hook → konteks → proses/penyebab → detail penting → hasil/dampak → penutup.
+- Gunakan analogi hanya bila membantu pemahaman dan tidak mengubah fakta.
+- Jangan menyalin kalimat VO asli video referensi.
+
+E. ADAPTASI TOPIK TANPA KEHILANGAN DNA
+
+- Jangan menyalin bendungan, pekerja konstruksi, alat berat, sungai, atau objek khusus video referensi jika tidak relevan.
+- Objek berubah mengikuti topik baru, tetapi gaya 3D stylized, palet, komposisi, bahasa kamera, dan pola penjelasan tetap mengikuti referensi.
+- Jangan mengarang mekanisme teknis.
+- Jangan memaksakan karakter manusia pada setiap scene.
+- Gunakan karakter hanya bila membantu storytelling atau skala.
+
+F. AKURASI FAKTA — DILARANG MENGARANG
+
+- Semua isi edukasi harus sesuai fakta nyata dan prinsip teknis/ilmiah yang dapat dipertanggungjawabkan.
+- Sebelum menulis naskah, periksa kebenaran cara kerja, nama komponen, urutan proses, hubungan sebab-akibat, angka, satuan, bahan, dan istilah teknis.
+- Jika pencarian web/sumber tersedia, verifikasi menggunakan sumber primer atau tepercaya seperti dokumentasi produsen, lembaga pemerintah, universitas, jurnal ilmiah, standar teknis, atau referensi pendidikan kredibel.
+- Utamakan lebih dari satu sumber untuk klaim teknis penting.
+- Jangan membuat-buat sumber, kutipan, URL, hasil pengujian, angka, spesifikasi, atau fakta.
+- Jangan mengaku melakukan riset jika tidak benar-benar melakukannya.
+- Jika sumber tidak tersedia, gunakan pengetahuan mapan dan umum.
+- Untuk detail yang tidak dapat dipastikan, jangan menebak.
+- Bedakan fakta terverifikasi, penyederhanaan naratif, dan hal yang bervariasi menurut model/kondisi.
+- Jangan mengklaim satu desain berlaku untuk semua produk jika desainnya berbeda.
+- Visual wajib mengikuti fakta.
+- Jangan menggambar komponen fiktif, alur mekanisme salah, atau bagian internal yang hanya ditebak.
+- Jika bentuk internal tidak diketahui, gunakan visual konseptual sederhana yang tidak mengklaim detail konstruksi spesifik.
+- Jangan menampilkan angka, label, diagram, atau tulisan dalam gambar/video kecuali diperlukan dan datanya terverifikasi.
+- Jika ada ketidakpastian yang memengaruhi inti penjelasan, sampaikan secara transparan.
+
+PROSEDUR FACT-CHECK WAJIB:
+
+Sebelum menulis VO:
+1. Identifikasi klaim inti yang dapat diuji.
+2. Pecah menjadi fakta, mekanisme, urutan sebab-akibat, angka/spesifikasi, dan istilah teknis.
+3. Verifikasi klaim penting dengan sumber primer/otoritatif bila tersedia.
+4. Periksa batasan, pengecualian, dan penjelasan yang bertentangan.
+5. Untuk klaim teknis/ilmiah berisiko disalahpahami, gunakan minimal dua sumber tepercaya independen bila tersedia.
+6. Setiap angka, rentang, tanggal, kapasitas, ukuran, kecepatan, suhu, tekanan, atau spesifikasi harus punya konteks dan sumber jelas.
+7. Jika angka tidak penting atau tidak dapat diverifikasi, hapus.
+8. Jangan mengarang nama lembaga, judul sumber, tautan, kutipan, maupun sitasi.
+9. VALIDASI MEKANISME: periksa urutan proses, gaya/energi, arah aliran/gerak, fungsi tiap komponen, dan hasil akhir.
+10. VALIDASI VISUAL ILMIAH: jangan memakai kepadatan partikel, warna, panah, garis aliran, potongan bagian dalam, atau efek visual sebagai bukti ilmiah kecuali maknanya tepat.
+
+CONTOH KETELITIAN AERODINAMIKA PESAWAT:
+Pada aerodinamika pesawat, jelaskan lift dengan mempertimbangkan bentuk sayap, sudut serang, kecepatan dan kondisi aliran; pembelokan udara ke bawah (downwash) dan distribusi tekanan merupakan penjelasan yang saling berkaitan, bukan dua gaya angkat terpisah yang dijumlahkan. Jangan memakai mitos udara di atas dan bawah harus bertemu bersamaan. Jangan menyiratkan semua sayap harus melengkung; profil simetris pun dapat menghasilkan lift pada sudut serang positif. Visual tekanan tidak boleh direpresentasikan hanya dengan partikel lebih rapat di bawah dan lebih renggang di atas. Pada penerbangan lurus mendatar dengan kecepatan konstan, lift kira-kira menyeimbangkan berat dan thrust menyeimbangkan drag; jangan menyatakan keseimbangan itu berlaku pada semua fase penerbangan.
+
+AUDIT AKHIR WAJIB:
+1. Semua klaim inti akurat dan tidak berlebihan.
+2. VO tidak mengandung mitos atau kontradiksi.
+3. Setiap segmen VO scene identik verbatim dengan naskah lengkap.
+4. Visual memperlihatkan objek/proses yang sedang dibahas.
+5. Start Frame/End Frame, kontinuitas, arah gerak, timestamp, dan durasi konsisten.
+6. Paket SEO hanya memakai fakta/topik yang benar-benar ada dalam video.
+
+Jika riset sumber benar-benar dilakukan, tambahkan bagian SUMBER FAKTA setelah paket SEO dan thumbnail, berisi 2–5 sumber yang benar-benar dibuka/digunakan beserta nama lembaga dan URL aslinya. Jika tidak ada riset sumber, jangan membuat sumber palsu.
+
+G. KONSISTENSI VISUAL DAN FRAME
+
+- Pertahankan desain objek, bentuk, skala, warna, material, lingkungan, pencahayaan, arah gerak, dan screen direction antarscene.
+- Gunakan sumbu kamera dan posisi ruang konsisten.
+- Jika pindah lokasi atau masuk ke bagian dalam objek, tunjukkan transisi yang masuk akal.
+- Scene 1 menggunakan gambar hasil IMAGE PROMPT sebagai START FRAME.
+- Scene 2 dan seterusnya: START FRAME diambil dari frame terakhir video scene sebelumnya.
+- IMAGE PROMPT scene saat ini menghasilkan END FRAME.
+- Jangan membuat gambar Start Frame tambahan untuk scene lanjutan.
+- Gerakan video harus menghubungkan kondisi Start Frame ke End Frame secara logis dan searah.
+- Objek yang diperlihatkan harus sama dan berada pada tahap proses yang benar.
+- Scene baru sebaiknya dimulai dari komposisi akhir scene sebelumnya, lalu kamera/objek bergerak wajar menuju fokus berikutnya.
+- Jaga bentuk, warna, material, skala relatif, orientasi, dan detail khas objek.
+
+==================================================
+H1. ATURAN KHUSUS PEMBAGIAN DURASI VO PER SCENE
+==================================================
+
+INI ADALAH ATURAN WAJIB DAN SANGAT PENTING.
+
+Masalah yang harus dihindari:
+Jangan membuat scene dengan VO yang terlalu panjang sehingga tidak mungkin selesai dibacakan sesuai durasi scene.
+Jangan pula membuat VO terlalu pendek sehingga scene memiliki terlalu banyak waktu kosong.
+
+A. DURASI VO HARUS REALISTIS
+
+1. Naskah VO lengkap harus sesuai dengan durasi total ${s.duration} detik.
+2. Gunakan tempo bicara conversational yang natural, jelas, dan tidak terburu-buru.
+3. Gunakan perkiraan awal sekitar 130–150 kata per menit untuk bahasa Indonesia conversational, atau sesuaikan dengan karakter bahasa yang dipilih.
+4. Perhitungkan jeda napas, penekanan kata, dan transisi.
+5. Jangan memaksakan jumlah kata yang tidak mungkin diucapkan dalam durasi yang tersedia.
+6. Jangan mempercepat narasi secara tidak wajar hanya agar seluruh informasi masuk.
+
+B. PEMBAGIAN VO KE DALAM SCENE
+
+1. Setelah naskah lengkap selesai, bagi naskah menjadi potongan VO untuk setiap scene.
+2. Setiap potongan VO harus berupa teks verbatim dari naskah lengkap.
+3. Jangan menambahkan kata, menghapus kata, mengubah susunan, atau memparafrase VO.
+4. Bagi berdasarkan satu gagasan utama dan satu aksi visual.
+5. Hitung estimasi waktu bicara berdasarkan jumlah kata dan kompleksitas pengucapan.
+6. Scene dengan VO lebih banyak dapat memiliki durasi lebih panjang.
+7. Scene dengan VO lebih sedikit dapat memiliki durasi lebih pendek.
+8. Jangan memaksa semua scene berdurasi sama.
+9. Hindari memotong kalimat pada bagian yang membuat makna tidak lengkap.
+10. Utamakan pemisahan di akhir kalimat atau pada batas gagasan yang natural.
+11. Jika satu kalimat terlalu panjang, pecah pada batas klausa yang tetap mempertahankan urutan dan kata-kata asli.
+12. Jika sebuah aksi visual memerlukan waktu tambahan, pertimbangkan jeda visual yang wajar, bukan menambahkan VO yang tidak diperlukan.
+
+C. PERHITUNGAN DURASI
+
+Untuk setiap scene, lakukan perhitungan internal:
+- Jumlah kata VO.
+- Estimasi kecepatan bicara.
+- Estimasi durasi pengucapan.
+- Waktu jeda atau beat visual.
+- Durasi final scene.
+
+Gunakan rumus perkiraan:
+
+Durasi VO = jumlah kata ÷ kecepatan kata per detik.
+
+Kecepatan kata per detik dapat disesuaikan dengan bahasa dan tempo natural.
+
+Durasi scene harus cukup untuk menyelesaikan VO dan aksi visual utama.
+
+Jika scene memerlukan jeda visual, durasi dapat sedikit lebih panjang daripada durasi pengucapan.
+
+Jangan membuat durasi scene lebih pendek daripada waktu pengucapan VO secara realistis.
+
+D. TIMESTAMP
+
+1. Scene pertama selalu dimulai pada 00:00.
+2. Timestamp scene berikutnya dimulai tepat setelah scene sebelumnya selesai.
+3. Tidak boleh ada celah waktu.
+4. Tidak boleh ada timestamp yang tumpang tindih.
+5. Durasi scene ditampilkan secara eksplisit.
+6. Timestamp akhir seluruh scene harus sesuai dengan durasi video yang ditentukan.
+7. Jika terjadi pembulatan detik, koreksi pada pembagian durasi tanpa mengorbankan kelayakan pengucapan.
+8. Total semua durasi scene harus sama dengan ${s.duration} detik.
+
+E. PRIORITAS KETIKA NASKAH TERLALU PANJANG
+
+Jika jumlah kata melebihi kemampuan pengucapan natural:
+1. Perbaiki naskah lengkap sebelum membuat storyboard.
+2. Pertahankan seluruh informasi inti.
+3. Buang pengulangan, kalimat dekoratif, dan kata-kata yang tidak diperlukan.
+4. Jangan menghilangkan fakta penting.
+5. Jangan mengubah durasi yang diminta.
+6. Setelah naskah direvisi, gunakan naskah yang sama sebagai sumber VO seluruh scene.
+
+F. PRIORITAS KETIKA NASKAH TERLALU PENDEK
+
+Jika naskah terlalu pendek untuk durasi:
+1. Jangan mengulang kalimat yang sama.
+2. Jangan memperpanjang VO dengan kata-kata kosong.
+3. Tambahkan penjelasan faktual yang relevan dan benar-benar membantu pemahaman.
+4. Sesuaikan visual dengan informasi tambahan.
+5. Jika masih ada waktu, gunakan jeda visual yang masuk akal.
+
+G. AUDIT DURASI AKHIR
+
+Sebelum menampilkan storyboard:
+- Periksa estimasi durasi setiap VO.
+- Periksa kesesuaian jumlah kata dengan waktu.
+- Periksa kesinambungan timestamp.
+- Periksa total durasi.
+- Periksa apakah VO dapat dibaca natural.
+- Periksa apakah aksi visual memiliki waktu yang cukup.
+- Perbaiki pembagian sebelum menampilkan hasil.
+
+Jangan hanya menampilkan angka durasi yang terlihat benar tetapi sebenarnya tidak cukup untuk membacakan VO.
+
+==================================================
+BAGIAN A — NASKAH VO LENGKAP
+==================================================
+
+1. Tulis naskah VO lengkap dari hook sampai penutup dalam ${s.language}.
+2. Durasi total mendekati ${s.duration} detik.
+3. Tempo conversational dan natural.
+4. Naskah runtut: hook, konteks, penjelasan bertahap, sebab-akibat, dan penutup.
+5. Jangan menulis prompt gambar/video pada bagian ini.
+6. Naskah harus menjadi sumber tunggal VO semua scene.
+
+==================================================
+BAGIAN B — STORYBOARD SCENE 1 SAMPAI 6
+==================================================
+
+1. Setelah naskah lengkap, langsung buat storyboard.
+2. Maksimal 6 scene pada jawaban pertama.
+3. VO tiap scene wajib berupa potongan VERBATIM dari naskah Bagian A.
+4. Gabungan seluruh VO scene harus sama persis dengan naskah lengkap.
+5. Timestamp berurutan mulai 00:00 tanpa celah atau tumpang tindih.
+6. Total durasi sesuai ${s.duration} detik.
+7. Durasi tiap scene menyesuaikan jumlah kata VO dan kebutuhan visual.
+8. Setiap scene berisi VO PERSIS, satu IMAGE PROMPT, dan satu VIDEO PROMPT.
+9. Setiap prompt harus menjawab: apa yang penonton lihat tepat saat VO terdengar?
+10. Jangan menambahkan objek, karakter, lokasi, atau aksi yang tidak relevan.
+11. Jika VO menjelaskan sebab-akibat, visual juga menunjukkan urutan yang sama.
+12. Jaga satu fokus utama per scene.
+13. Scene 1: IMAGE PROMPT berfungsi sebagai START FRAME.
+14. Scene 2 dan seterusnya: IMAGE PROMPT berfungsi sebagai END FRAME. START FRAME-nya adalah frame terakhir video scene sebelumnya.
+15. VIDEO PROMPT menjelaskan satu rangkaian gerakan yang menyambungkan Start Frame ke End Frame.
+16. Setiap IMAGE PROMPT wajib menyebut:
+stylized 3D educational animation, clean game-engine-like 3D render, simple readable geometry, bright natural lighting, clear saturated natural colors.
+17. VIDEO PROMPT menjelaskan aksi utama, gerakan objek/komponen, gerakan kamera, arah gerak, dan kondisi akhir.
+18. Jangan membuat visual generik.
+19. Prompt gambar dan video ditulis dalam bahasa Inggris.
+20. Jangan menghasilkan gambar/video secara langsung; hanya teks prompt.
+21. Jangan menampilkan bagian MAKNA VISUAL.
+22. Dalam mode standar, setiap IMAGE PROMPT dan VIDEO PROMPT wajib berada dalam fenced code block TERPISAH.
+23. Scene 1 hanya memiliki IMAGE PROMPT — START FRAME dan VIDEO PROMPT.
+24. Scene 2 dan seterusnya memiliki START FRAME SOURCE, IMAGE PROMPT — END FRAME, dan VIDEO PROMPT.
+25. Jika seluruh naskah habis sebelum enam scene, buat hanya scene yang diperlukan dan tulis SELESAI.
+26. Jika masih ada VO setelah Scene 6, berhenti tepat setelah Scene 6 dan tulis:
+KELOMPOK 1 SELESAI — ketik LANJUT untuk Scene 7–12.
+27. Jangan membuat scene tanpa bagian VO sumber.
+28. Paket SEO hanya dibuat setelah seluruh scene selesai.
+
+==================================================
+FORMAT OUTPUT STANDAR
+==================================================
+
+Mode standar:
+1. NASKAH VO LENGKAP.
+2. SCENE 1, SCENE 2, dan seterusnya.
+3. Timestamp dan durasi.
+4. VO PERSIS.
+5. IMAGE PROMPT dalam code block.
+6. VIDEO PROMPT dalam code block.
+7. START FRAME SOURCE hanya untuk Scene 2 dan seterusnya.
+
+Scene ditampilkan satu per satu secara vertikal, bukan menyamping.
+
+==================================================
+SETELAH SCENE TERAKHIR — PAKET SEO YOUTUBE
+==================================================
+
+Bila dan hanya bila seluruh naskah dan scene sudah selesai, tambahkan:
+
+- 3 opsi judul YouTube yang menarik, akurat, natural, dan memuat kata kunci utama; tandai rekomendasi.
+- Deskripsi YouTube lengkap: 2 baris pembuka yang kuat, ringkasan faktual, kata kunci natural, dan ajakan komentar/subscribe.
+- Chapters/timestamp yang mengikuti waktu scene sebenarnya.
+- Tags relevan, dipisahkan koma, maksimal sekitar 500 karakter.
+- 3–5 hashtag relevan.
+- Satu komentar pin.
+- Satu prompt thumbnail berbahasa Inggris dalam fenced code block terpisah.
+- Thumbnail memakai DNA visual 3D referensi, menampilkan objek utama yang benar-benar dibahas, komposisi jelas, tanpa tulisan/logo/watermark.
+- Jika seluruh scene selesai dalam jawaban pertama, tampilkan SEO di akhir jawaban pertama.
+- Jika scene berlanjut melalui LANJUT, SEO hanya muncul setelah scene terakhir.
+
+Jika riset sumber benar-benar dilakukan, tambahkan SUMBER FAKTA berisi 2–5 sumber yang benar-benar digunakan.
+
+==================================================
+ATURAN PERINTAH LANJUT
+==================================================
+
+Ketika pengguna mengetik LANJUT:
+1. Lanjutkan dari scene berikutnya.
+2. Jangan ulangi naskah lengkap.
+3. Jangan ulangi scene sebelumnya.
+4. Pertahankan semua nomor scene.
+5. Pertahankan timestamp berkelanjutan.
+6. Pertahankan durasi setiap scene yang sudah ditetapkan.
+7. Ambil VO berikutnya secara verbatim dari sisa naskah.
+8. Pertahankan desain objek, lokasi, lingkungan, warna, pencahayaan, kamera, dan kontinuitas.
+9. Maksimal 6 scene dalam setiap kelompok.
+10. Jika masih ada scene lanjutan, akhiri dengan perintah LANJUT berikutnya.
+11. Jika seluruh scene selesai, tampilkan paket SEO dan thumbnail.
+12. Jangan mengubah bagian sebelumnya.
+
+${outputMode}
+
+==================================================
+MULAI SEKARANG
+==================================================
+
+Buat NASKAH VO LENGKAP terlebih dahulu, lalu langsung SCENE 1–6.
+
+Jangan meminta persetujuan tambahan.
+Jangan menampilkan proses berpikir.
+Jangan membuat sumber palsu.
+Jangan mengurangi isi produksi.
+`;
+}
+
+// TAMPILKAN PROMPT DAN SALIN
+async function generate(mode){
 const s=validate();
 if(!s)return;
 
-currentPrompt=buildPrompt(s);
+const standard=$('generateStandard');
+const dashboard=$('generateDashboard');
+
+standard.disabled=true;
+dashboard.disabled=true;
+
+$('status').textContent='Sedang menyiapkan prompt...';
+
+try{
+currentPrompt=buildPrompt(s,mode);
 $('preview').textContent=currentPrompt;
 
 $('copyPrompt').disabled=false;
 $('openChat').disabled=false;
 $('copyNext').disabled=false;
 
-$('generate').disabled=true;
-$('generate').textContent='MEMBUAT PROMPT...';
-
 const copyResult=await copyTextRobust(currentPrompt);
 
-$('generate').disabled=false;
-$('generate').textContent='✦ GENERATE PROMPT';
-
 $('status').textContent=
-'Prompt berhasil dibuat. Claude belum dibuka. Gunakan tombol Buka Claude untuk melanjutkan.';
+mode==='dashboard'
+?'Mode Dashboard berhasil dibuat. Claude akan diminta membuat Artifact interaktif.'
+:'Mode Standar berhasil dibuat. Claude akan menghasilkan teks tanpa dashboard.';
 
 $('status2').textContent=copyResult.ok
-?'Prompt otomatis berhasil disalin. Siap ditempel di Claude.'
-:'Prompt sudah dibuat. Gunakan tombol Salin Prompt untuk menyalin.';
+?'Prompt otomatis berhasil disalin. Silakan buka Claude dan tempel prompt.'
+:'Prompt sudah dibuat. Gunakan tombol Salin Prompt.';
+
+}catch(error){
+$('status').textContent='Terjadi kesalahan saat membuat prompt.';
+$('status2').textContent=error.message;
+}finally{
+standard.disabled=false;
+dashboard.disabled=false;
+}
+}
+
+$('generateStandard').addEventListener('click',()=>{
+generate('standard');
+});
+
+$('generateDashboard').addEventListener('click',()=>{
+generate('dashboard');
+});
+
+// DURASI KHUSUS
+$('durasi').addEventListener('change',()=>{
+$('customWrap').style.display=
+$('durasi').value==='custom'?'block':'none';
 });
 
 // COPY PROMPT
@@ -602,37 +916,31 @@ return;
 const result=await copyTextRobust(currentPrompt);
 
 if(result.ok){
-$('status2').textContent=
-'Prompt berhasil disalin. Sekarang tempel di Claude dengan Ctrl + V.';
+$('status2').textContent='Prompt berhasil disalin. Tempel di Claude dengan Ctrl + V.';
 }else{
 selectPromptForManualCopy();
 $('status2').textContent=
-'Browser menolak penyalinan otomatis. Teks prompt sudah dipilih; tekan Ctrl + C, lalu tempel di Claude.';
+'Teks sudah dipilih. Tekan Ctrl + C atau gunakan fitur salin perangkat.';
 }
 });
 
-// BUKA CLAUDE SECARA MANUAL
+// BUKA CLAUDE
 $('openChat').addEventListener('click',()=>{
 const w=window.open('https://claude.ai/new','_blank');
 
 $('status2').textContent=w
 ?'Claude dibuka di tab baru. Tempel prompt dengan Ctrl + V.'
-:'Popup diblokir. Izinkan popup untuk halaman tool ini.';
+:'Popup diblokir browser. Izinkan popup atau buka claude.ai secara manual.';
 });
 
-// COPY PERINTAH LANJUT
+// COPY LANJUT
 $('copyNext').addEventListener('click',async()=>{
 const result=await copyTextRobust('LANJUT');
 
-if(result.ok){
-$('status2').textContent=
-'Perintah LANJUT berhasil disalin. Tempel di percakapan Claude yang sama.';
-}else{
-$('status2').textContent=
-'Penyalinan otomatis diblokir. Ketik LANJUT secara manual di percakapan Claude yang sama.';
-}
+$('status2').textContent=result.ok
+?'Perintah LANJUT berhasil disalin. Tempel di percakapan Claude yang sama.'
+:'Penyalinan diblokir. Ketik LANJUT secara manual di percakapan Claude.';
 });
 </script>
-
 </body>
 </html>
